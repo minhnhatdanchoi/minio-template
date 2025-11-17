@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  minio:
+    image: quay.io/minio/minio:latest
+    container_name: minio
+    ports:
+      - "9005:9000"   # API S3-compatible
+      - "9006:9001"   # Web Console
+    environment:
+      MINIO_ROOT_USER: admin      # <== đổi thành tên người dùng thực
+      MINIO_ROOT_PASSWORD: Vti@1234  # <== đặt mật khẩu mạnh
+    volumes:
+      - /home/ubuntu/minio/data:/data     # <== đổi thành thư mục lưu trữ của bạn
+    command: server /data --console-address ":9001"
+    restart: unless-stopped
